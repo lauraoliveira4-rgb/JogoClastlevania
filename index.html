@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Castlevania Runner</title>
+
+    <!-- Fonte retrô -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Tela inicial -->
+    <div class="start-screen">
+        <h1>CASTLEVANIA RUNNER</h1>
+        <p>Pressione qualquer tecla</p>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud">
+        <span>SCORE: <span id="score">0</span></span>
+        <span>RECORD: <span id="record">0</span></span>
+    </div>
+
+    <!-- Tela principal do jogo -->
+    <main class="game-board">
+
+        <!-- Fundo -->
+        <img src="img/c09426b9082b9f5efb7ead9c4e34618f.jpg" class="background">
+
+        <!-- Lua -->
+        <img src="img/—Pngtree—blood moon_23133989.png" class="moon">
+
+        <!-- Névoa -->
+        <img src="assets/images/fog.png" class="fog">
+
+        <!-- Personagem -->
+      <img src="img/alucard-castlevania-symphony-of-the-night-run-animation.gif" class="player" draggable="false">
+
+        <!-- Inimigo -->
+        <img src="img/imagem_2026-05-27_195546019-removebg-preview.png" class="enemy">
+
+        <!-- Game Over -->
+        <img src="img/imagem_2026-05-27_200006422-removebg-preview.png" class="game-over">
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

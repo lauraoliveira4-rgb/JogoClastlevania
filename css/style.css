@@ -1,0 +1,237 @@
+/* RESET BÁSICO */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BODY */
+body{
+    background:black;
+    overflow:hidden;
+    font-family:'Press Start 2P', cursive;
+}
+
+/* HUD */
+.hud{
+    position:absolute;
+    top:20px;
+    left:20px;
+
+    z-index:999;
+
+    color:white;
+
+    display:flex;
+    gap:40px;
+
+    font-size:14px;
+
+    text-shadow:2px 2px 4px black;
+}
+
+/* TELA INICIAL */
+.start-screen{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.9);
+
+    z-index:1000;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    gap:30px;
+}
+
+/* ÁREA DO JOGO */
+.game-board{
+    width:100%;
+    height:500px;
+
+    border-bottom:15px solid #1f1f1f;
+
+    margin:0 auto;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:black;
+}
+
+/* CENÁRIO */
+.background{
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    position:absolute;
+}
+
+/* LUA */
+.moon{
+    position:absolute;
+
+    width:150px;
+
+    top:30px;
+    right:80px;
+
+    opacity:0.9;
+}
+
+/* NÉVOA */
+.fog{
+    position:absolute;
+
+    bottom:0;
+
+    width:200%;
+
+    opacity:0.3;
+
+    animation:fog-animation 20s infinite linear;
+}
+
+.player{
+    position:absolute;
+
+    bottom:0;
+    left:50px;
+
+    width:64px;
+    height:64px;
+
+    object-fit:contain;
+
+    image-rendering:pixelated;
+
+    z-index:10;
+}
+/* CLASSE DE PULO */
+.jump{
+    animation:jump 700ms ease-out;
+}
+
+/*
+ANIMAÇÃO DO PULO
+
+bottom:
+0px = chão
+180px = altura máxima
+*/
+@keyframes jump{
+
+    0%{
+        bottom:0;
+    }
+
+    40%{
+        bottom:180px;
+    }
+
+    50%{
+        bottom:180px;
+    }
+
+    100%{
+        bottom:0;
+    }
+}
+
+/* INIMIGO */
+.enemy{
+    position:absolute;
+
+    bottom:0;
+    width:100px;
+
+    animation:enemy-animation 2s infinite linear;
+}
+
+/*
+ANIMAÇÃO DO INIMIGO
+
+Começa fora da tela direita
+e vai até sair da tela esquerda
+*/
+@keyframes enemy-animation{
+
+    from{
+        right:-100px;
+    }
+
+    to{
+        right:100%;
+    }
+}
+
+/* ANIMAÇÃO DA NÉVOA */
+@keyframes fog-animation{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+/* GAME OVER */
+.game-over{
+    position:absolute;
+
+    width:400px;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+/* EFEITO DE FADE */
+.show-game-over{
+    animation:fade-in 2s forwards;
+}
+
+@keyframes fade-in{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+/* RESPONSIVO */
+@media(max-width:700px){
+
+    .player{
+        width:100px;
+    }
+
+    .enemy{
+        width:70px;
+    }
+
+    .game-over{
+        width:250px;
+    }
+
+}
